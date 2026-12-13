@@ -1,0 +1,131 @@
+name: Build iPhone, iPad, Android & Windows Releases
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build_ios_ipa:
+    name: Build iPhone & iPad (.ipa)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies & run tests
+        run: |
+          flutter pub get
+          flutter test
+
+      - name: Build Universal iPhone & iPad Release (.app)
+        run: |
+          flutter build ios --release --no-codesign
+
+      - name: Package .ipa for iPhone & iPad (AltStore / Sideloadly / TrollStore)
+        run: |
+          mkdir -p Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/Runner.app
+          zip -r -9 Poli12_Math_iPhone_iPad.ipa Payload
+          ls -lh Poli12_Math_iPhone_iPad.ipa
+
+      - name: Upload iOS/iPadOS IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Poli12_Math_iPhone_iPad_IPA
+          path: Poli12_Math_iPhone_iPad.ipa
+
+  build_android_apk:
+    name: Build Android (.apk)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Build Android Release APK
+        run: |
+          flutter pub get
+          flutter build apk --release
+          cp build/app/outputs/flutter-apk/app-release.apk Poli12_Math_Android.apk
+
+      - name: Upload Android APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Poli12_Math_Android_APK
+          path: Poli12_Math_Android.apk
+
+  build_windows_desktop:
+    name: Build Windows Desktop (.zip)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Build Windows Release
+        run: |
+          flutter pub get
+          flutter build windows --release
+          Compress-Archive -Path build\windows\x64\runner\Release\* -DestinationPath Poli12_Math_Windows.zip
+
+      - name: Upload Windows Release Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Poli12_Math_Windows_ZIP
+          path: Poli12_Math_Windows.zip
+
+  publish_release:
+    name: Publish GitHub Release (Direct Download Links)
+    needs: [ build_ios_ipa, build_android_apk, build_windows_desktop ]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all platform artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release_assets
+          merge-multiple: true
+
+      - name: Publish Release with iPhone/iPad IPA, Android APK, and Windows ZIP
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0-${{ github.run_number }}
+          name: "بیرکاری پۆلی ١٢ زانستی (ئایفۆن، ئایپاد، ئەندرۆید، کۆمپیوتەر) — v1.0.${{ github.run_number }}"
+          body: |
+            ## پلاتفۆڕمی زیرەکی بیرکاری پۆلی ١٢ی زانستی (١٠٠٪ ئۆفلاین)
+            - تەواوی بەشەکانی **١ تا ٦** (٢٤ وانەی فەرمی) — **بەندی ٧ و ٨ تەرک کراون**.
+            - **١٨ وێنەی دووبارەکێشراوی HD**، **٦ مۆشنگرافیکی زیندوو**، **٦ ئێنفۆگرافیک**، **٤٨ فلاش کارتی زیرەک**، و **٧٢ پرسیاری وزاری و پێشبینی ٢٠٢٦–٢٠٢٧**.
+
+            ### فایلەکانی دابەزاندن:
+            - **ئایفۆن و ئایپاد (iOS / iPadOS):** `Poli12_Math_iPhone_iPad.ipa` (بە AltStore یان Sideloadly یان TrollStore دایبمەزرێنە)
+            - **ئەندرۆید (Android):** `Poli12_Math_Android.apk`
+            - **کۆمپیوتەر (Windows):** `Poli12_Math_Windows.zip`
+          files: |
+            release_assets/Poli12_Math_iPhone_iPad.ipa
+            release_assets/Poli12_Math_Android.apk
+            release_assets/Poli12_Math_Windows.zip
