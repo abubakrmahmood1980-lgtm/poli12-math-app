@@ -82,6 +82,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Ensure unzip is available for Flutter setup
+        shell: pwsh
+        run: |
+          if (-not (Get-Command unzip -ErrorAction SilentlyContinue)) {
+            choco install unzip -y --no-progress
+          }
+          "C:\ProgramData\chocolatey\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
@@ -89,6 +97,7 @@ jobs:
           cache: true
 
       - name: Build Windows Release
+        shell: pwsh
         run: |
           flutter pub get
           flutter build windows --release
@@ -103,6 +112,7 @@ jobs:
   publish_release:
     name: Publish GitHub Release (Direct Download Links)
     needs: [ build_ios_ipa, build_android_apk, build_windows_desktop ]
+    if: ${{ !cancelled() && needs.build_ios_ipa.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: Download all platform artifacts
@@ -110,6 +120,9 @@ jobs:
         with:
           path: release_assets
           merge-multiple: true
+
+      - name: Verify downloaded release assets
+        run: ls -lh release_assets/
 
       - name: Publish Release with iPhone/iPad IPA, Android APK, and Windows ZIP
         uses: softprops/action-gh-release@v2
@@ -125,7 +138,4 @@ jobs:
             - **ئایفۆن و ئایپاد (iOS / iPadOS):** `Poli12_Math_iPhone_iPad.ipa` (بە AltStore یان Sideloadly یان TrollStore دایبمەزرێنە)
             - **ئەندرۆید (Android):** `Poli12_Math_Android.apk`
             - **کۆمپیوتەر (Windows):** `Poli12_Math_Windows.zip`
-          files: |
-            release_assets/Poli12_Math_iPhone_iPad.ipa
-            release_assets/Poli12_Math_Android.apk
-            release_assets/Poli12_Math_Windows.zip
+          files: release_assets/*
