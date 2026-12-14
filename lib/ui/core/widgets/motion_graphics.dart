@@ -14,6 +14,7 @@ class MotionGraphicPlayer extends StatefulWidget {
     required this.formulaLatex,
     this.accentColor,
     this.height = 250,
+    this.tvMode = false,
   });
 
   final String animationId;
@@ -22,6 +23,7 @@ class MotionGraphicPlayer extends StatefulWidget {
   final String formulaLatex;
   final Color? accentColor;
   final double height;
+  final bool tvMode;
 
   @override
   State<MotionGraphicPlayer> createState() => _MotionGraphicPlayerState();
@@ -69,9 +71,14 @@ class _MotionGraphicPlayerState extends State<MotionGraphicPlayer>
     setState(() {
       _isPlaying = false;
       _controller.stop();
-      _manualValue = v;
-      _controller.value = v;
+      _manualValue = v.clamp(0.0, 1.0);
+      _controller.value = _manualValue;
     });
+  }
+
+  void _step(double delta) {
+    final base = _isPlaying ? _controller.value : _manualValue;
+    _onScrub((base + delta).clamp(0.0, 1.0));
   }
 
   String _liveReadout(double t) {
@@ -155,9 +162,9 @@ class _MotionGraphicPlayerState extends State<MotionGraphicPlayer>
                     children: [
                       Text(
                         widget.titleKu,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontFamily: 'NotoKufi',
-                          fontSize: 13.5,
+                          fontSize: widget.tvMode ? 17.5 : 13.5,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -165,27 +172,67 @@ class _MotionGraphicPlayerState extends State<MotionGraphicPlayer>
                         widget.subtitleKu,
                         style: TextStyle(
                           fontFamily: 'NotoKufi',
-                          fontSize: 11,
+                          fontSize: widget.tvMode ? 13 : 11,
                           color: cs.onSurface.withValues(alpha: 0.65),
                         ),
                       ),
                     ],
                   ),
                 ),
+                if (widget.tvMode) ...[
+                  OutlinedButton.icon(
+                    onPressed: () => _step(-0.08),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: accent,
+                      side: BorderSide(color: accent.withValues(alpha: 0.5)),
+                    ),
+                    icon: const Icon(Icons.fast_rewind_rounded, size: 18),
+                    label: const Text(
+                      'پێشوو',
+                      style: TextStyle(fontFamily: 'NotoKufi', fontSize: 12.5),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                ],
                 FilledButton.tonalIcon(
                   onPressed: _togglePlay,
                   style: FilledButton.styleFrom(
                     backgroundColor: accent.withValues(alpha: 0.18),
                     foregroundColor: accent,
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                    visualDensity: VisualDensity.compact,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: widget.tvMode ? 14 : 10,
+                      vertical: widget.tvMode ? 10 : 6,
+                    ),
+                    visualDensity: widget.tvMode
+                        ? VisualDensity.standard
+                        : VisualDensity.compact,
                   ),
-                  icon: Icon(_isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded, size: 18),
+                  icon: Icon(_isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                      size: widget.tvMode ? 22 : 18),
                   label: Text(
                     _isPlaying ? 'وەستان' : 'جوڵە',
-                    style: const TextStyle(fontFamily: 'NotoKufi', fontSize: 11.5),
+                    style: TextStyle(
+                      fontFamily: 'NotoKufi',
+                      fontSize: widget.tvMode ? 13.5 : 11.5,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
+                if (widget.tvMode) ...[
+                  const SizedBox(width: 8),
+                  OutlinedButton.icon(
+                    onPressed: () => _step(0.08),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: accent,
+                      side: BorderSide(color: accent.withValues(alpha: 0.5)),
+                    ),
+                    icon: const Icon(Icons.fast_forward_rounded, size: 18),
+                    label: const Text(
+                      'دواتر',
+                      style: TextStyle(fontFamily: 'NotoKufi', fontSize: 12.5),
+                    ),
+                  ),
+                ],
               ],
             ),
           ),
@@ -228,7 +275,7 @@ class _MotionGraphicPlayerState extends State<MotionGraphicPlayer>
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontFamily: 'NotoKufi',
-                          fontSize: 11.5,
+                          fontSize: widget.tvMode ? 14 : 11.5,
                           fontWeight: FontWeight.w600,
                           color: accent,
                         ),
@@ -262,7 +309,11 @@ class _MotionGraphicPlayerState extends State<MotionGraphicPlayer>
             child: Center(
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
-                child: MathFormula(widget.formulaLatex, fontSize: 15, color: cs.onSurface),
+                child: MathFormula(
+                  widget.formulaLatex,
+                  fontSize: widget.tvMode ? 20 : 15,
+                  color: cs.onSurface,
+                ),
               ),
             ),
           ),

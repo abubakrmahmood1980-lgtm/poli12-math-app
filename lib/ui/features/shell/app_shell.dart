@@ -9,6 +9,7 @@ import '../home/home_view.dart';
 import '../predictions/predictions_view.dart';
 import '../visual_lab/visual_lab_view.dart';
 import '../wizari_bank/wizari_bank_view.dart';
+import '../../tv/tv_app_shell.dart';
 
 class AppShell extends StatefulWidget {
   const AppShell({
@@ -137,6 +138,21 @@ class _AppShellState extends State<AppShell> {
                         ),
                       ],
                     ),
+                  ),
+                  IconButton(
+                    tooltip: 'دۆخی تەلەفزیۆنی زیرەک (Smart TV)',
+                    onPressed: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (ctx) => TvAppShell(
+                            curriculum: widget.curriculum,
+                            progress: widget.progress,
+                            onExitTvMode: () => Navigator.of(ctx).pop(),
+                          ),
+                        ),
+                      );
+                    },
+                    icon: const Icon(Icons.tv_rounded),
                   ),
                   IconButton(
                     tooltip: 'گەورەکردن یان بچووککردنی فۆنت',

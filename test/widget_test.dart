@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:poli12_math_app/data/repositories/curriculum_repository.dart';
 import 'package:poli12_math_app/data/repositories/progress_repository.dart';
 import 'package:poli12_math_app/data/services/local_storage_service.dart';
 import 'package:poli12_math_app/main.dart';
+import 'package:poli12_math_app/ui/tv/tv_app_shell.dart';
 
 void main() {
   test('Curriculum integrity: Chapters 1-6 only, 24 lessons, 72 valid MCQs, 48 flashcards', () {
@@ -78,5 +80,56 @@ void main() {
     );
     await tester.pump();
     expect(find.byType(NavigationBar), findsOneWidget);
+  });
+
+  testWidgets('Smart TV 10-foot UI renders cleanly on 1080p and 720p with remote tabs',
+      (tester) async {
+    final storage = LocalStorageService(inMemoryOnly: true);
+    final progress = ProgressRepository(storage);
+    await progress.load();
+
+    addTearDown(tester.view.resetPhysicalSize);
+    tester.view.devicePixelRatio = 1.0;
+
+    // 1. Full HD Smart TV (1920x1080)
+    tester.view.physicalSize = const Size(1920, 1080);
+    await tester.pumpWidget(
+      Poli12MathApp(
+        curriculum: const OfflineCurriculumRepository(),
+        progress: progress,
+        isSmartTv: true,
+      ),
+    );
+    await tester.pump();
+    expect(find.byType(TvAppShell), findsOneWidget);
+    expect(find.text('تەلەفزیۆنی زیرەک'), findsOneWidget);
+
+    // Navigate through all Smart TV tabs cleanly with zero overflows
+    for (final label in [
+      'وانەکانی پۆلی ١٢',
+      'مۆشن و وێنە HD',
+      'فلاش کارتی TV',
+      'تاقیکردنەوەی وزاری',
+      'پێشبینی ٢٠٢٦–٢٧',
+    ]) {
+      await tester.tap(find.text(label).first);
+      await tester.pump();
+    }
+
+    // Verify D-pad select key works without throwing
+    await tester.sendKeyEvent(LogicalKeyboardKey.select);
+    await tester.pump();
+
+    // 2. HD Ready Smart TV (1280x720)
+    tester.view.physicalSize = const Size(1280, 720);
+    await tester.pumpWidget(
+      Poli12MathApp(
+        curriculum: const OfflineCurriculumRepository(),
+        progress: progress,
+        isSmartTv: true,
+      ),
+    );
+    await tester.pump();
+    expect(find.byType(TvAppShell), findsOneWidget);
   });
 }

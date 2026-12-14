@@ -63,17 +63,21 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Build Android Release APK
+      - name: Build Android Mobile & Smart TV Release APKs
         run: |
           flutter pub get
           flutter build apk --release
           cp build/app/outputs/flutter-apk/app-release.apk Poli12_Math_Android.apk
+          flutter build apk --release -t lib/main_tv.dart
+          cp build/app/outputs/flutter-apk/app-release.apk Poli12_Math_SmartTV_AndroidTV.apk
 
-      - name: Upload Android APK Artifact
+      - name: Upload Android & Smart TV APK Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: Poli12_Math_Android_APK
-          path: Poli12_Math_Android.apk
+          name: Poli12_Math_Android_and_SmartTV_APKs
+          path: |
+            Poli12_Math_Android.apk
+            Poli12_Math_SmartTV_AndroidTV.apk
 
   build_windows_desktop:
     name: Build Windows Desktop (.zip)
@@ -135,7 +139,8 @@ jobs:
             - **١٨ وێنەی دووبارەکێشراوی HD**، **٦ مۆشنگرافیکی زیندوو**، **٦ ئێنفۆگرافیک**، **٤٨ فلاش کارتی زیرەک**، و **٧٢ پرسیاری وزاری و پێشبینی ٢٠٢٦–٢٠٢٧**.
 
             ### فایلەکانی دابەزاندن:
+            - **تەلەفزیۆنی زیرەک (Android TV / Google TV / Fire TV / TV Box):** `Poli12_Math_SmartTV_AndroidTV.apk`
             - **ئایفۆن و ئایپاد (iOS / iPadOS):** `Poli12_Math_iPhone_iPad.ipa` (بە AltStore یان Sideloadly یان TrollStore دایبمەزرێنە)
-            - **ئەندرۆید (Android):** `Poli12_Math_Android.apk`
+            - **ئەندرۆید مۆبایل (Android):** `Poli12_Math_Android.apk`
             - **کۆمپیوتەر (Windows):** `Poli12_Math_Windows.zip`
           files: release_assets/*
