@@ -1,14 +1,17 @@
 import 'dart:convert';
-import 'dart:io';
+import 'storage_backend_stub.dart' show StorageBackend;
+import 'storage_backend_stub.dart'
+    if (dart.library.io) 'storage_backend_io.dart'
+    if (dart.library.js_interop) 'storage_backend_web.dart' as backend;
 
 /// Pure-Dart zero-plugin offline JSON storage service that works identically
-/// on Windows Desktop and Android without requiring native plugin symlinks.
+/// on Windows Desktop, Android, Smart TV, iOS/iPadOS, and Safari Web PWA.
 class LocalStorageService {
   LocalStorageService({this.inMemoryOnly = false});
 
   final bool inMemoryOnly;
   Map<String, dynamic> _cache = {};
-  File? _file;
+  StorageBackend? _storage;
   bool _initialized = false;
 
   Future<void> init() async {
@@ -16,54 +19,26 @@ class LocalStorageService {
     _initialized = true;
     if (inMemoryOnly) return;
     try {
-      final dir = _resolveStorageDirectory();
-      if (!await dir.exists()) {
-        await dir.create(recursive: true);
-      }
-      _file = File('${dir.path}${Platform.pathSeparator}poli12_math_state.json');
-      if (await _file!.exists()) {
-        final raw = await _file!.readAsString();
-        if (raw.trim().isNotEmpty) {
-          final decoded = jsonDecode(raw);
-          if (decoded is Map<String, dynamic>) {
-            _cache = decoded;
-          }
+      _storage = backend.createStorageBackend();
+      final raw = await _storage!.readRaw();
+      if (raw != null && raw.trim().isNotEmpty) {
+        final decoded = jsonDecode(raw);
+        if (decoded is Map<String, dynamic>) {
+          _cache = decoded;
         }
       }
     } catch (_) {
-      // Fallback safely to in-memory storage if filesystem is restricted
-      _file = null;
+      _storage = null;
     }
-  }
-
-  Directory _resolveStorageDirectory() {
-    if (Platform.isWindows) {
-      final localAppData = Platform.environment['LOCALAPPDATA'];
-      if (localAppData != null && localAppData.isNotEmpty) {
-        return Directory('$localAppData\\Poli12MathScientific');
-      }
-      return Directory('${Directory.systemTemp.path}\\Poli12MathScientific');
-    }
-    if (Platform.isAndroid) {
-      // Directory.systemTemp on Android points to /data/user/0/<pkg>/cache
-      final parent = Directory.systemTemp.parent;
-      return Directory('${parent.path}/files/poli12_math');
-    }
-    if (Platform.isIOS) {
-      // Directory.systemTemp on iOS points to <AppContainer>/tmp
-      final parent = Directory.systemTemp.parent;
-      return Directory('${parent.path}/Documents/poli12_math');
-    }
-    return Directory('${Directory.systemTemp.path}/poli12_math');
   }
 
   Future<void> _persist() async {
-    final f = _file;
-    if (f == null) return;
+    final s = _storage;
+    if (s == null) return;
     try {
-      await f.writeAsString(jsonEncode(_cache), flush: true);
+      await s.writeRaw(jsonEncode(_cache));
     } catch (_) {
-      // Keep running smoothly even if disk write fails
+      // Keep running smoothly even if storage write is unavailable
     }
   }
 
