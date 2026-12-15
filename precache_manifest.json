@@ -1,0 +1,257 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "url": "assets/AssetManifest.bin.f13ef30f.json",
+      "hash": "f13ef30f",
+      "size": 1098,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/AssetManifest.f647a348.bin",
+      "hash": "f647a348",
+      "size": 822,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/FontManifest.b55f2904.json",
+      "hash": "b55f2904",
+      "size": 957,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/NOTICES.fc895652",
+      "hash": "fc895652",
+      "size": 1365358,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/fonts/Cambria-Bold.6685c657.ttf",
+      "hash": "6685c657",
+      "size": 841440,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/fonts/Cambria-Italic.6905f0ac.ttf",
+      "hash": "6905f0ac",
+      "size": 892620,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/fonts/NotoKufi-Bold.4f13263c.ttf",
+      "hash": "4f13263c",
+      "size": 125768,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/fonts/NotoKufi-Medium.75c90b1c.ttf",
+      "hash": "75c90b1c",
+      "size": 126484,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/fonts/NotoKufi-Regular.59cd264b.ttf",
+      "hash": "59cd264b",
+      "size": 125620,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/fonts/NotoKufi-SemiBold.462eec5b.ttf",
+      "hash": "462eec5b",
+      "size": 126544,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/fonts/NotoSans-Bold.0aac2325.ttf",
+      "hash": "0aac2325",
+      "size": 182300,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/fonts/NotoSans-Regular.7e3e9020.ttf",
+      "hash": "7e3e9020",
+      "size": 181732,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/fonts/MaterialIcons-Regular.37807552.otf",
+      "hash": "37807552",
+      "size": 12996,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/fonts/fallback/Roboto-Regular.79e85140.ttf",
+      "hash": "79e85140",
+      "size": 171676,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/packages/cupertino_icons/assets/CupertinoIcons.9d8d1c5e.ttf",
+      "hash": "9d8d1c5e",
+      "size": 844,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/shaders/ink_sparkle.2dca5ab9.frag",
+      "hash": "2dca5ab9",
+      "size": 8890,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/shaders/stretch_effect.ab412f07.frag",
+      "hash": "ab412f07",
+      "size": 6737,
+      "urlHashed": true
+    },
+    {
+      "url": "canvaskit/canvaskit.js",
+      "hash": "4719b51c",
+      "size": 87031,
+      "urlHashed": false
+    },
+    {
+      "url": "canvaskit/canvaskit.wasm",
+      "hash": "f3c2ff16",
+      "size": 7315452,
+      "urlHashed": false
+    },
+    {
+      "url": "canvaskit/chromium/canvaskit.js",
+      "hash": "b836e30a",
+      "size": 86270,
+      "urlHashed": false
+    },
+    {
+      "url": "canvaskit/chromium/canvaskit.wasm",
+      "hash": "e269e717",
+      "size": 5463539,
+      "urlHashed": false
+    },
+    {
+      "url": "canvaskit/skwasm.js",
+      "hash": "02e82120",
+      "size": 63987,
+      "urlHashed": false
+    },
+    {
+      "url": "canvaskit/skwasm.wasm",
+      "hash": "eee8d996",
+      "size": 3612593,
+      "urlHashed": false
+    },
+    {
+      "url": "canvaskit/skwasm_heavy.js",
+      "hash": "545e678b",
+      "size": 64100,
+      "urlHashed": false
+    },
+    {
+      "url": "canvaskit/skwasm_heavy.wasm",
+      "hash": "7f038b46",
+      "size": 5232730,
+      "urlHashed": false
+    },
+    {
+      "url": "canvaskit/webparagraph/canvaskit.js",
+      "hash": "6a95972e",
+      "size": 76114,
+      "urlHashed": false
+    },
+    {
+      "url": "canvaskit/webparagraph/canvaskit.wasm",
+      "hash": "01f0337c",
+      "size": 3753480,
+      "urlHashed": false
+    },
+    {
+      "url": "canvaskit/wimp.js",
+      "hash": "7a8fd95f",
+      "size": 59634,
+      "urlHashed": false
+    },
+    {
+      "url": "canvaskit/wimp.wasm",
+      "hash": "01d9aac3",
+      "size": 3604775,
+      "urlHashed": false
+    },
+    {
+      "url": "favicon.png",
+      "hash": "7d258f16",
+      "size": 5620,
+      "urlHashed": false
+    },
+    {
+      "url": "flutter.js",
+      "hash": "d2e7708f",
+      "size": 13169,
+      "urlHashed": false
+    },
+    {
+      "url": "flutter_bootstrap.js",
+      "hash": "2dbe3669",
+      "size": 14688,
+      "urlHashed": false
+    },
+    {
+      "url": "icons/Icon-192.png",
+      "hash": "32bb2a35",
+      "size": 24321,
+      "urlHashed": false
+    },
+    {
+      "url": "icons/Icon-512.png",
+      "hash": "0d173c94",
+      "size": 69705,
+      "urlHashed": false
+    },
+    {
+      "url": "icons/Icon-maskable-192.png",
+      "hash": "32bb2a35",
+      "size": 24321,
+      "urlHashed": false
+    },
+    {
+      "url": "icons/Icon-maskable-512.png",
+      "hash": "0d173c94",
+      "size": 69705,
+      "urlHashed": false
+    },
+    {
+      "url": "icons/apple-touch-icon-180.png",
+      "hash": "cd5f51ca",
+      "size": 22349,
+      "urlHashed": false
+    },
+    {
+      "url": "index.html",
+      "hash": "bcf70849",
+      "size": 4038,
+      "urlHashed": false
+    },
+    {
+      "url": "main.dart.df70b71e.js",
+      "hash": "df70b71e",
+      "size": 3330869,
+      "urlHashed": true
+    },
+    {
+      "url": "manifest.json",
+      "hash": "6ed625ee",
+      "size": 1377,
+      "urlHashed": false
+    },
+    {
+      "url": "sw.js",
+      "hash": "8b286775",
+      "size": 2889,
+      "urlHashed": false
+    },
+    {
+      "url": "version.json",
+      "hash": "fb9a60b1",
+      "size": 100,
+      "urlHashed": false
+    }
+  ]
+}
